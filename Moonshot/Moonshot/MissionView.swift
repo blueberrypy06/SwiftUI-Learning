@@ -7,6 +7,19 @@
 
 import SwiftUI
 
+struct SectionTitleModifier: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .font(.title.bold())
+            .padding(.bottom, 5)
+    }
+}
+
+extension View {
+    func sectionTitleStyle() -> some View {
+        modifier(SectionTitleModifier())
+    }
+}
 struct SectionDivider: View {
     var body: some View {
         Rectangle()
@@ -51,15 +64,19 @@ struct MissionView: View {
 
                 VStack(alignment: .leading) {
                     SectionDivider()
+                    Text("Launch Date")
+                        .sectionTitleStyle()
+                    Text(mission.formattedLaunchDate)
+                    
+                    SectionDivider()
                     Text("Mission Highlights")
-                        .font(.title.bold())
-                        .padding(.bottom, 5)
+                        .sectionTitleStyle()
 
                     Text(mission.description)
+                    
                     SectionDivider()
                     Text("Crew")
-                        .font(.title.bold())
-                        .padding(.bottom, 5)
+                        .sectionTitleStyle()
                 }
                 .padding(.horizontal)
                 

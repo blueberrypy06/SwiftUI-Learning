@@ -9,15 +9,37 @@ import SwiftUI
 
 struct DetailView: View {
     var number: Int
+    @State var title: String = "Navigation"
     @Binding var path: NavigationPath
 
     var body: some View {
         NavigationLink("Go to Random Number", value: Int.random(in: 1...1000))
-        .navigationTitle("Number: \(number)")
+        .navigationTitle($title)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(.blue, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
+        .toolbarColorScheme(.dark, for: .navigationBar)
         .toolbar {
-            Button("Home") {
-                path = NavigationPath()
+            ToolbarItem(placement: .navigation) {
+                Button("Home") {
+                    path = NavigationPath()
+                }
             }
+//            ToolbarItem(placement: .confirmationAction) {
+//                Button("저장") {
+//                    print("Saved")
+//                }
+//            }
+//            ToolbarItem(placement: .destructiveAction) {
+//                Button("삭제") {
+//                    print("Deleted")
+//                }
+//            }
+//            ToolbarItem(placement: .cancellationAction) {
+//                Button("취소") {
+//                    print("Cancelled")
+//                }
+//            }
         }
     }
 }

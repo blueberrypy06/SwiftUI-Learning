@@ -50,10 +50,7 @@ struct GridView: View {
         ScrollView {
             LazyVGrid(columns: columns) {
                 ForEach(missions) { mission in
-                    NavigationLink {
-                        MissionView(mission: mission, astronauts: astronauts)
-                    }
-                    label: {
+                    NavigationLink(value: mission) {
                         MissionCard(mission: mission)
                     }
                 }
@@ -69,10 +66,7 @@ struct ListView: View {
     var body: some View {
         List {
             ForEach(missions) { mission in
-                NavigationLink {
-                    MissionView(mission: mission, astronauts: astronauts)
-                }
-                label: {
+                NavigationLink(value: mission) {
                     MissionCard(mission: mission)
                 }
                 .listRowSeparator(.hidden)
@@ -104,6 +98,9 @@ struct ContentView: View {
                 Button(showingGrid ? "List" : "Grid") {
                     showingGrid.toggle()
                 }
+            }
+            .navigationDestination(for: Mission.self) { mission in
+                MissionView(mission: mission, astronauts: astronauts)
             }
         }
         .background(.darkBackground)

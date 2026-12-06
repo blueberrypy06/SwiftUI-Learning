@@ -101,6 +101,9 @@ struct ContentView: View {
     var body: some View {
         NavigationStack {
             List {
+                NavigationLink("Add New Item") {
+                    AddView(expenses: expenses)
+                }
                 // 합계 금액
                 Section("Summary") {
                     HStack {

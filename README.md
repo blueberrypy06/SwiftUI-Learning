@@ -10,9 +10,9 @@
 
 ## 학습 진행도
 
-![Progress](https://img.shields.io/badge/Progress-43%2F100-2ea44f)
+![Progress](https://img.shields.io/badge/Progress-46%2F100-2ea44f)
 
-- 현재 진도: Day 43
+- 현재 진도: Day 46
 
 ## 개발 환경
 - **Language:** Swift
@@ -35,7 +35,7 @@
 | Day 35 | [Times Table](./TimesTable/README.md) | 동적 문제 생성 로직, `ForEach` 기반 다중 선택 UI 구성 | 마일스톤 과제 | 완료 |
 | Day 36-38 | [iExpense](./iExpense/README.md) | `@Observable` 클래스 상태 공유, `.sheet()` 모달, `UserDefaults` 데이터 저장, Identifiable, UUID | Project 7 | 완료 |
 | Day 39-42 | [Moonshot](./Moonshot/README.md) | `Codable` 계층적 JSON 디코딩, Generics, `NavigationStack`, `LazyVGrid`, `ScrollView`, `.containerRelativeFrame()`, 재사용 가능한 View 설계 | Project 8 | 완료 |
-| Day 43-46 | [Navigation](./Navigation/README.md) | `NavigationStack`, `NavigationLink(value:)`, `.navigationDestination()`, `NavigationPath`, 프로그래밍 방식의 화면 전환, `Codable`을 활용한 탐색 경로 저장 및 복원, Navigation Bar 및 Toolbar 커스터마이징 | Project 9 | 진행 중 |
+| Day 43-46 | [Navigation](./Navigation/README.md) | `NavigationStack`, `NavigationLink(value:)`, `.navigationDestination()`, `NavigationPath`, 프로그래밍 방식의 화면 전환, `Codable`을 활용한 탐색 경로 저장 및 복원, Navigation Bar 및 Toolbar 커스터마이징 | Project 9 | 완료 |
 
 ## 저장소 구조 및 관리 기준
 - 모든 실습 프로젝트는 최상위 루트의 단일 `.git` 저장소로 통합 관리합니다.

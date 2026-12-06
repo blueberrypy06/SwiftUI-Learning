@@ -8,14 +8,37 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var routinesList = RoutinesList()
+    @State private var isPresented = false
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationStack {
+            ScrollView {
+                LazyVStack {
+                    ForEach(routinesList.routines) { routine in
+                        NavigationLink(value: routine) {
+                            RoutineCard(routine: routine)
+                        }
+                    }
+                }
+            }
+            .navigationTitle("RoutineNote")
+            .navigationDestination(for: Routine.self) { routine in
+                DetailView()
+            }
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        isPresented = true
+                    }
+                    label: {
+                        Image(systemName: "plus")
+                    }
+                }
+            }
+            .sheet(isPresented: $isPresented) {
+                AddView(routinesList: routinesList)
+            }
         }
-        .padding()
     }
 }
 

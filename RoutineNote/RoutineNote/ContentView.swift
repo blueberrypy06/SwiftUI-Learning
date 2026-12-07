@@ -26,7 +26,7 @@ struct ContentView: View {
                 if let index = routinesList.routines.firstIndex(
                     where: { $0.id == id }
                 ) {
-                    DetailView(routine: $routinesList.routines[index])
+                    DetailView(routinesList: routinesList,routine: $routinesList.routines[index])
                 }
             }
             .toolbar {

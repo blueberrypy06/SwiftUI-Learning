@@ -31,4 +31,10 @@ class RoutinesList {
             UserDefaults.standard.set(encoded, forKey: "Routines")
         }
     }
+    
+    func deleteRoutine(id: UUID) {
+        if let index = routines.firstIndex(where: {$0.id == id}) {
+            routines.remove(at: index)
+        }
+    }
 }

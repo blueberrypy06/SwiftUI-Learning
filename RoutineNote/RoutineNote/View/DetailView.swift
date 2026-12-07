@@ -8,8 +8,11 @@
 import SwiftUI
 
 struct DetailView: View {
+    @Environment(\.dismiss) var dismiss
+    let routinesList: RoutinesList
     @Binding var routine: Routine
     @State private var editIsPresented = false
+    @State private var deleteAlertIsPresented = false
     var body: some View {
         Form {
             Section {
@@ -69,7 +72,7 @@ struct DetailView: View {
         .toolbar {
             ToolbarItem(placement: .destructiveAction) {
                 Button(role: .destructive) {
-                    
+                    deleteAlertIsPresented = true
                 }
             }
             ToolbarItem(placement: .topBarLeading) {
@@ -84,12 +87,25 @@ struct DetailView: View {
         .sheet(isPresented: $editIsPresented) {
             EditView(routine: $routine)
         }
+        .alert("Delete Routine?", isPresented: $deleteAlertIsPresented) {
+            Button("cancel", role: .cancel) {
+                // do nothing
+            }
+            
+            Button("Delete", role: .destructive) {
+                routinesList.deleteRoutine(id: routine.id)
+                dismiss()
+            }
+        } message: {
+            Text("Are you sure you want to delete this routine? This action cannot be undone.")
+        }
     }
 }
 
 #Preview {
     NavigationStack {
         DetailView(
+            routinesList: RoutinesList(),
             routine: .constant(
                 Routine(
                     title: "Study SwiftUI",

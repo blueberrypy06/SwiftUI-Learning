@@ -11,7 +11,7 @@ struct Routine: Identifiable, Codable, Hashable {
     var id = UUID()
     var title: String
     var description: String
-    var image: String
+    var routineSymbol: RoutineSymbol
     var completionCount: Int
     var routineColor: RoutineColor
     
@@ -19,19 +19,22 @@ struct Routine: Identifiable, Codable, Hashable {
         routineColor.color
     }
     
-    init(title: String, description: String, image: String, completionCount: Int, routineColor: RoutineColor) {
+    var symbol: String {
+        routineSymbol.rawValue
+    }
+    
+    init(title: String, description: String, symbol: RoutineSymbol, routineColor: RoutineColor) {
         self.title = title
         self.description = description
-        self.image = image
-        self.completionCount = completionCount
+        self.routineSymbol = symbol
+        self.completionCount = 0
         self.routineColor = routineColor
     }
     
     static let testRoutine = Routine(
         title: "Test",
         description: "It is Test Routine",
-        image: "book",
-        completionCount: 1,
+        symbol: RoutineSymbol.book,
         routineColor: .orange
     )
 }

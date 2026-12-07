@@ -12,7 +12,7 @@ struct RoutineCard: View {
     
     var body: some View {
         HStack(spacing:0) {
-            Image(systemName: routine.image)
+            Image(systemName: routine.symbol)
                 .font(.title.bold())
                 .foregroundStyle(routine.color)
                 .frame(width: 60, height: 60)
@@ -30,15 +30,11 @@ struct RoutineCard: View {
             Spacer()
             Image(systemName: "greaterthan")
                 .font(.title3.bold())
-                .foregroundStyle(.gray)
+                .foregroundStyle(.white)
                 .padding(.horizontal, 20)
         }
         .background(routine.color)
         .clipShape(.rect(cornerRadius: 20))
-        .overlay {
-            RoundedRectangle(cornerRadius: 20)
-                .stroke(Color.black, lineWidth: 2.5)
-        }
         .padding(.horizontal)
     }
 }

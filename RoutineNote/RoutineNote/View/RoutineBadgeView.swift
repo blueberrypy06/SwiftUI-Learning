@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct RoutineBadgeView: View {
-    @Binding var routine: Routine
+    let routine: Routine
     var body: some View {
         ZStack {
             Circle()
@@ -25,5 +25,5 @@ struct RoutineBadgeView: View {
 }
 
 #Preview {
-    RoutineBadgeView(routine: .constant(.testRoutine))
+    RoutineBadgeView(routine: .testRoutine)
 }

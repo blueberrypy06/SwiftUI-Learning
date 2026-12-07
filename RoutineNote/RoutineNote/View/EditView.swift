@@ -24,7 +24,7 @@ struct EditView: View {
             Form {
                 // Routine Badge
                 Section {
-                    RoutineBadgeView(routine: $draft)
+                    RoutineBadgeView(routine: draft)
                 }
                 
                 // Title TextField
@@ -41,12 +41,12 @@ struct EditView: View {
                 
                 // Color Picker
                 Section {
-                    ColorPickerView(routine: $draft)
+                    ColorPickerView(selection: $draft.routineColor)
                 }
                 
                 // Symbol Picker
                 Section {
-                    SymbolPickerView(routine: $draft)
+                    SymbolPickerView(selection: $draft.routineSymbol)
                 }
             }
             .navigationTitle("Edit Routine")

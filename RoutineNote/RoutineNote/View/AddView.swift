@@ -23,7 +23,7 @@ struct AddView: View {
             Form {
                 // Routine Badge
                 Section {
-                    RoutineBadgeView(routine: $draft)
+                    RoutineBadgeView(routine: draft)
                 }
                 
                 // Title TextField
@@ -40,12 +40,12 @@ struct AddView: View {
                 
                 // Color Picker
                 Section {
-                    ColorPickerView(routine: $draft)
+                    ColorPickerView(selection: $draft.routineColor)
                 }
                 
                 // Symbol Picker
                 Section {
-                    SymbolPickerView(routine: $draft)
+                    SymbolPickerView(selection: $draft.routineSymbol)
                 }
             }
             .navigationTitle("New Routine")

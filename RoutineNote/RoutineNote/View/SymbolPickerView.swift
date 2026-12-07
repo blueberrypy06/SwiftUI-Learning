@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct SymbolPickerView: View {
-    @Binding var routine: Routine
+    @Binding var selection: RoutineSymbol
     
     let columns = [
         GridItem(.flexible(), spacing: 15),
@@ -29,11 +29,11 @@ struct SymbolPickerView: View {
                         .font(.system(size: 25, weight: .bold))
                         .frame(width: 45, height: 45)
                     Circle()
-                        .strokeBorder(routine.routineSymbol == symbol ? .gray : .clear, lineWidth: 3)
+                        .strokeBorder(selection == symbol ? .gray : .clear, lineWidth: 3)
                         .scaleEffect(CGSize(width: 1.2, height: 1.2))
                 }
                 .onTapGesture {
-                    routine.routineSymbol = symbol
+                    selection = symbol
                 }
             }
         }
@@ -42,5 +42,5 @@ struct SymbolPickerView: View {
 }
 
 #Preview {
-    SymbolPickerView(routine: .constant(.testRoutine))
+//    SymbolPickerView(routine: .constant(.testRoutine))
 }

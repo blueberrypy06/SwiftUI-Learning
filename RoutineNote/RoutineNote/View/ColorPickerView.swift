@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ColorPickerView: View {
-    @Binding var routine: Routine
+    @Binding var selection: RoutineColor
     var body: some View {
         HStack {
             ForEach(RoutineColor.allCases, id: \.self) { color in
@@ -17,11 +17,11 @@ struct ColorPickerView: View {
                         .foregroundStyle(color.color)
                         .padding(2)
                     Circle()
-                        .strokeBorder(routine.routineColor == color ? .gray : .clear, lineWidth: 3)
+                        .strokeBorder(selection == color ? .gray : .clear, lineWidth: 3)
                         .scaleEffect(CGSize(width: 1.2, height: 1.2))
                 }
                 .onTapGesture {
-                    routine.routineColor = color
+                    selection = color
                 }
             }
         }
@@ -29,5 +29,5 @@ struct ColorPickerView: View {
 }
 
 #Preview {
-    ColorPickerView(routine: .constant(.testRoutine))
+//    ColorPickerView()
 }

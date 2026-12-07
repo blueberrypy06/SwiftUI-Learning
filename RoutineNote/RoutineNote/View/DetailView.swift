@@ -44,6 +44,27 @@ struct DetailView: View {
                 .frame(maxWidth: .infinity, maxHeight: 100)
                 .padding(.vertical, 70)
             }
+            
+            Section {
+                Button {
+                    guard routine.completionCount > 0 else { return }
+                    routine.completionCount -= 1
+                } label: {
+                    HStack {
+                        Image(systemName: "minus")
+                        Text("Cancel")
+                    }
+                    .font(.system(size: 30, weight: .semibold))
+                    .foregroundStyle(routine.color)
+                    .frame(maxWidth: .infinity, maxHeight: 40)
+                    .padding(.vertical)
+                    .background(.white)
+                    .clipShape(.rect(cornerRadius: 20))
+                }
+                .buttonStyle(.plain)
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
+            }
         }
         .safeAreaInset(edge: .bottom) {
             Button {

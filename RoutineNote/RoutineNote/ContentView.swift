@@ -15,15 +15,19 @@ struct ContentView: View {
             ScrollView {
                 LazyVStack {
                     ForEach(routinesList.routines) { routine in
-                        NavigationLink(value: routine) {
+                        NavigationLink(value: routine.id) {
                             RoutineCard(routine: routine)
                         }
                     }
                 }
             }
             .navigationTitle("RoutineNote")
-            .navigationDestination(for: Routine.self) { routine in
-                DetailView()
+            .navigationDestination(for: UUID.self) { id in
+                if let index = routinesList.routines.firstIndex(
+                    where: { $0.id == id }
+                ) {
+                    DetailView(routine: $routinesList.routines[index])
+                }
             }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {

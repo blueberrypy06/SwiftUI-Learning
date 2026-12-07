@@ -8,11 +8,97 @@
 import SwiftUI
 
 struct DetailView: View {
+    @Binding var routine: Routine
+    @State private var editIsPresented = false
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        Form {
+            Section {
+                HStack {
+                    Image(systemName: routine.symbol)
+                        .font(.system(size: 50))
+                    Text(routine.title)
+                        .font(.largeTitle.bold())
+                }
+                .foregroundStyle(routine.color)
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
+            }
+            
+            Section("Description") {
+                Text(routine.description)
+                    .font(.callout)
+                    .lineLimit(3...5)
+            }
+            
+            Section {
+                VStack(alignment: .center) {
+                    Text("\(routine.completionCount)")
+                        .font(.system(size: 60, weight: .bold))
+                        .foregroundStyle(.primary)
+                    Text("Completions")
+                        .foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: .infinity, maxHeight: 100)
+                .padding(.vertical, 70)
+            }
+        }
+        .safeAreaInset(edge: .bottom) {
+            Button {
+                routine.completionCount += 1
+            } label: {
+                HStack {
+                    Image(systemName: "plus")
+                    Text("Complete")
+                }
+                .font(.system(size: 30, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity, maxHeight: 40)
+                .padding(.vertical)
+                .background(routine.color)
+                .clipShape(.rect(cornerRadius: 20))
+            }
+            .buttonStyle(.plain)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 10)
+        }
+        .navigationTitle(routine.title)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(routine.color, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
+        .toolbarColorScheme(.dark, for: .navigationBar)
+        .toolbar {
+            ToolbarItem(placement: .destructiveAction) {
+                Button(role: .destructive) {
+                    
+                }
+            }
+            ToolbarItem(placement: .topBarLeading) {
+                Button {
+                    editIsPresented = true
+                }
+                label: {
+                    Image(systemName: "pencil")
+                }
+            }
+        }
+        .sheet(isPresented: $editIsPresented) {
+            EditView(routine: $routine)
+        }
     }
 }
 
 #Preview {
-    DetailView()
+    NavigationStack {
+        DetailView(
+            routine: .constant(
+                Routine(
+                    title: "Study SwiftUI",
+                    description: "Study SwiftUI every day.",
+                    symbol: .book,
+                    routineColor: .orange
+                )
+            )
+        )
+    }
 }
+

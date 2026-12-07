@@ -34,7 +34,7 @@ struct Routine: Identifiable, Codable, Hashable {
     static let testRoutine = Routine(
         title: "Test",
         description: "It is Test Routine",
-        symbol: RoutineSymbol.book,
+        symbol: .book,
         routineColor: .orange
     )
 }

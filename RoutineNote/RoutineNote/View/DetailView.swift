@@ -44,8 +44,9 @@ struct DetailView: View {
                 .frame(maxWidth: .infinity, maxHeight: 100)
                 .padding(.vertical, 70)
             }
-            
-            Section {
+        }
+        .safeAreaInset(edge: .bottom) {
+            HStack(spacing: 10) {
                 Button {
                     guard routine.completionCount > 0 else { return }
                     routine.completionCount -= 1
@@ -54,7 +55,7 @@ struct DetailView: View {
                         Image(systemName: "minus")
                         Text("Cancel")
                     }
-                    .font(.system(size: 30, weight: .semibold))
+                    .font(.system(size: 25, weight: .semibold))
                     .foregroundStyle(routine.color)
                     .frame(maxWidth: .infinity, maxHeight: 40)
                     .padding(.vertical)
@@ -62,28 +63,26 @@ struct DetailView: View {
                     .clipShape(.rect(cornerRadius: 20))
                 }
                 .buttonStyle(.plain)
-                .listRowBackground(Color.clear)
-                .listRowInsets(EdgeInsets())
-            }
-        }
-        .safeAreaInset(edge: .bottom) {
-            Button {
-                routine.completionCount += 1
-            } label: {
-                HStack {
-                    Image(systemName: "plus")
-                    Text("Complete")
+                .padding(.vertical, 10)
+                
+                Button {
+                    routine.completionCount += 1
+                } label: {
+                    HStack {
+                        Image(systemName: "plus")
+                        Text("Complete")
+                    }
+                    .font(.system(size: 25, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity, maxHeight: 40)
+                    .padding(.vertical)
+                    .background(routine.color)
+                    .clipShape(.rect(cornerRadius: 20))
                 }
-                .font(.system(size: 30, weight: .semibold))
-                .foregroundStyle(.white)
-                .frame(maxWidth: .infinity, maxHeight: 40)
-                .padding(.vertical)
-                .background(routine.color)
-                .clipShape(.rect(cornerRadius: 20))
+                .buttonStyle(.plain)
+                .padding(.vertical, 10)
             }
-            .buttonStyle(.plain)
-            .padding(.horizontal, 20)
-            .padding(.vertical, 10)
+            .padding(.horizontal)
         }
         .navigationTitle(routine.title)
         .navigationBarTitleDisplayMode(.inline)
